@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="320" height="80" role="img" aria-label="VivieLibre">
+  <defs>
+    <linearGradient id="wm-l" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7DD3FC"></stop>
+      <stop offset="60%" stop-color="#0EA5E9"></stop>
+      <stop offset="100%" stop-color="#0284C7"></stop>
+    </linearGradient>
+  </defs>
+  <text x="0" y="56" font-family="&#39;Lexend&#39;, system-ui, sans-serif" font-size="44" font-weight="600" fill="url(#wm-l)" letter-spacing="-1">VivieLibre</text>
+</svg>

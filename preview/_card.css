@@ -1,0 +1,59 @@
+/* Shared chrome for preview cards.
+   Cards render in ~700×150 frames in the Design System tab. Keep
+   decoration minimal — the asset NAME renders outside the card, so we
+   show only the swatches/specimens. */
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: 'Lexend', system-ui, sans-serif;
+  background: var(--vl-bg);
+  color: var(--vl-fg);
+  padding: 20px 24px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.row { display: flex; align-items: stretch; gap: 12px; }
+.col { display: flex; flex-direction: column; gap: 8px; }
+.wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.meta {
+  font-size: 11px;
+  color: var(--vl-fg-subtle);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.label {
+  font-size: 13px;
+  color: var(--vl-fg-muted);
+}
+.value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--vl-fg-subtle);
+}
+
+/* Swatches */
+.swatch {
+  flex: 1;
+  min-height: 64px;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--vl-border);
+}
+.swatch .hex {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  opacity: 0.85;
+}
+.swatch .name { font-size: 11px; font-weight: 500; opacity: 0.9; }

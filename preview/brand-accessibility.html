@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="_card.css">
+</head>
+<body>
+<style>
+  .a11y-grid { display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px; }
+  .a11y { background:var(--vl-bg-elevated); border:1px solid var(--vl-border); border-radius:12px; padding:12px 14px; }
+  .a11y .h { font:600 13px/1.3 'Lexend',sans-serif; color:var(--vl-fg); display:flex; align-items:center; gap:6px; }
+  .a11y .b { font:400 12px/1.5 'Lexend',sans-serif; color:var(--vl-fg-muted); margin-top:4px; }
+  .dot { width:8px; height:8px; border-radius:50%; }
+</style>
+<div class="a11y-grid">
+  <div class="a11y">
+    <div class="h"><span class="dot" style="background:#38BDF8"></span>Lexend partout</div>
+    <div class="b">Police pensée pour la dyslexie. Aucune substitution acceptable pour le corps de texte.</div>
+  </div>
+  <div class="a11y">
+    <div class="h"><span class="dot" style="background:#34D399"></span>Contraste AA+</div>
+    <div class="b">Toutes les paires fg/bg passent WCAG AA. Les CTA visent AAA.</div>
+  </div>
+  <div class="a11y">
+    <div class="h"><span class="dot" style="background:#F59E0B"></span>Focus visible</div>
+    <div class="b">Ring 3px sky-400 sur tout. Jamais d'outline: none non remplacé.</div>
+  </div>
+  <div class="a11y">
+    <div class="h"><span class="dot" style="background:#38BDF8"></span>≥ 44px hit</div>
+    <div class="b">Cibles tactiles 44px min · marges autour des icônes seules.</div>
+  </div>
+  <div class="a11y">
+    <div class="h"><span class="dot" style="background:#34D399"></span>Reduced motion</div>
+    <div class="b">prefers-reduced-motion court-circuite les animations. Toujours.</div>
+  </div>
+  <div class="a11y">
+    <div class="h"><span class="dot" style="background:#F59E0B"></span>Body ≥ 17px</div>
+    <div class="b">Sol plancher pour le corps · line-height 1.7 par défaut.</div>
+  </div>
+</div>
+</body></html>

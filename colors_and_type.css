@@ -1,0 +1,365 @@
+/* =====================================================================
+   VivieLibre — Design System Tokens
+   Studio créatif de Virginie · vivibre.com
+   
+   Accessibility-first: Lexend (dyslexia-friendly), generous line-heights,
+   high contrast in both modes, large minimum body size (17px), tap targets
+   ≥ 44px. The whole system is built around being readable first, pretty
+   second — but it's both.
+   --------------------------------------------------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* ---------------------------------------------------------------------
+   1 · FONT FAMILIES
+   --------------------------------------------------------------------- */
+:root {
+  --vl-font-sans: 'Lexend', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --vl-font-mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', Menlo, monospace;
+  --vl-font-display: 'Lexend', system-ui, sans-serif; /* same fam, heavier weight */
+}
+
+/* ---------------------------------------------------------------------
+   2 · COLOR PRIMITIVES — raw scales
+   Sky blue is the signature. Greens and golds are accents.
+   --------------------------------------------------------------------- */
+:root {
+  /* Signature — Sky Blue */
+  --vl-sky-50:  #F0F9FF;
+  --vl-sky-100: #E0F2FE;
+  --vl-sky-200: #BAE6FD;
+  --vl-sky-300: #7DD3FC;
+  --vl-sky-400: #38BDF8;   /* ★ signature */
+  --vl-sky-500: #0EA5E9;
+  --vl-sky-600: #0284C7;
+  --vl-sky-700: #0369A1;
+  --vl-sky-800: #075985;
+  --vl-sky-900: #0C4A6E;
+
+  /* Accent — Emerald (succès, "voyage", aller) */
+  --vl-emerald-100: #D1FAE5;
+  --vl-emerald-300: #6EE7B7;
+  --vl-emerald-400: #34D399;   /* ★ accent vert */
+  --vl-emerald-500: #10B981;
+  --vl-emerald-700: #047857;
+
+  /* Accent — Gold/Amber (attention, mise en valeur, "or") */
+  --vl-amber-100: #FEF3C7;
+  --vl-amber-300: #FCD34D;
+  --vl-amber-400: #FBBF24;
+  --vl-amber-500: #F59E0B;   /* ★ accent or */
+  --vl-amber-700: #B45309;
+
+  /* Neutrals — Slate, slightly cool to harmonize with sky */
+  --vl-slate-50:  #F8FAFC;
+  --vl-slate-100: #F1F5F9;
+  --vl-slate-200: #E2E8F0;
+  --vl-slate-300: #CBD5E1;
+  --vl-slate-400: #94A3B8;
+  --vl-slate-500: #64748B;
+  --vl-slate-600: #475569;
+  --vl-slate-700: #334155;
+  --vl-slate-800: #1E293B;
+  --vl-slate-900: #0F172A;
+  --vl-slate-950: #020617;
+
+  /* Semantic states */
+  --vl-success: var(--vl-emerald-500);
+  --vl-warning: var(--vl-amber-500);
+  --vl-danger:  #EF4444;
+  --vl-info:    var(--vl-sky-400);
+}
+
+/* ---------------------------------------------------------------------
+   3 · SEMANTIC TOKENS — Light mode (default)
+   These are what components SHOULD reference. Never use primitives
+   directly in component CSS.
+   --------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  /* Surfaces */
+  --vl-bg:           var(--vl-slate-50);
+  --vl-bg-elevated:  #FFFFFF;
+  --vl-bg-sunken:    var(--vl-slate-100);
+  --vl-surface:      #FFFFFF;
+  --vl-surface-2:    var(--vl-slate-100);
+
+  /* Glass — subtle frosted layers */
+  --vl-glass:        rgba(255, 255, 255, 0.65);
+  --vl-glass-strong: rgba(255, 255, 255, 0.85);
+  --vl-glass-border: rgba(255, 255, 255, 0.6);
+  --vl-glass-blur:   16px;
+
+  /* Foreground / text */
+  --vl-fg:        var(--vl-slate-900);  /* primary text */
+  --vl-fg-muted:  var(--vl-slate-600);  /* body, descriptions */
+  --vl-fg-subtle: var(--vl-slate-400);  /* captions, hints */
+  --vl-fg-on-primary: #FFFFFF;
+  --vl-fg-on-dark: var(--vl-slate-50);
+
+  /* Brand */
+  --vl-primary:        var(--vl-sky-400);
+  --vl-primary-hover:  var(--vl-sky-500);
+  --vl-primary-active: var(--vl-sky-600);
+  --vl-primary-soft:   var(--vl-sky-100);
+
+  --vl-accent-green:   var(--vl-emerald-400);
+  --vl-accent-gold:    var(--vl-amber-500);
+
+  /* Borders & rings */
+  --vl-border:        var(--vl-slate-200);
+  --vl-border-strong: var(--vl-slate-300);
+  --vl-ring:          var(--vl-sky-400);
+  --vl-focus-ring:    0 0 0 3px rgba(56, 189, 248, 0.45);
+
+  /* Shadows — soft, low-contrast in light mode */
+  --vl-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --vl-shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --vl-shadow-md: 0 8px 24px -8px rgba(15, 23, 42, 0.10), 0 4px 8px -4px rgba(15, 23, 42, 0.06);
+  --vl-shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.14), 0 8px 16px -6px rgba(15, 23, 42, 0.06);
+  --vl-shadow-glow: 0 8px 32px -6px rgba(56, 189, 248, 0.35);
+}
+
+/* ---------------------------------------------------------------------
+   4 · SEMANTIC TOKENS — Dark mode
+   --------------------------------------------------------------------- */
+[data-theme="dark"] {
+  --vl-bg:           var(--vl-slate-950);
+  --vl-bg-elevated:  var(--vl-slate-900);
+  --vl-bg-sunken:    #000814;
+  --vl-surface:      var(--vl-slate-900);
+  --vl-surface-2:    var(--vl-slate-800);
+
+  --vl-glass:        rgba(15, 23, 42, 0.55);
+  --vl-glass-strong: rgba(15, 23, 42, 0.78);
+  --vl-glass-border: rgba(148, 163, 184, 0.15);
+
+  --vl-fg:        var(--vl-slate-50);
+  --vl-fg-muted:  var(--vl-slate-300);
+  --vl-fg-subtle: var(--vl-slate-500);
+  --vl-fg-on-primary: var(--vl-slate-950);
+
+  --vl-primary:        var(--vl-sky-400);
+  --vl-primary-hover:  var(--vl-sky-300);
+  --vl-primary-active: var(--vl-sky-200);
+  --vl-primary-soft:   rgba(56, 189, 248, 0.15);
+
+  --vl-border:        rgba(148, 163, 184, 0.18);
+  --vl-border-strong: rgba(148, 163, 184, 0.32);
+  --vl-ring:          var(--vl-sky-300);
+  --vl-focus-ring:    0 0 0 3px rgba(125, 211, 252, 0.45);
+
+  --vl-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --vl-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --vl-shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.5), 0 4px 8px -4px rgba(0, 0, 0, 0.35);
+  --vl-shadow-lg: 0 20px 40px -12px rgba(0, 0, 0, 0.6), 0 8px 16px -6px rgba(0, 0, 0, 0.4);
+  --vl-shadow-glow: 0 8px 32px -6px rgba(56, 189, 248, 0.5);
+}
+
+/* Respect system pref if no explicit data-theme is set */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --vl-bg:           var(--vl-slate-950);
+    --vl-bg-elevated:  var(--vl-slate-900);
+    --vl-bg-sunken:    #000814;
+    --vl-surface:      var(--vl-slate-900);
+    --vl-surface-2:    var(--vl-slate-800);
+    --vl-glass:        rgba(15, 23, 42, 0.55);
+    --vl-glass-strong: rgba(15, 23, 42, 0.78);
+    --vl-glass-border: rgba(148, 163, 184, 0.15);
+    --vl-fg:        var(--vl-slate-50);
+    --vl-fg-muted:  var(--vl-slate-300);
+    --vl-fg-subtle: var(--vl-slate-500);
+    --vl-fg-on-primary: var(--vl-slate-950);
+    --vl-primary-soft: rgba(56, 189, 248, 0.15);
+    --vl-border:        rgba(148, 163, 184, 0.18);
+    --vl-border-strong: rgba(148, 163, 184, 0.32);
+    --vl-ring:          var(--vl-sky-300);
+    --vl-focus-ring:    0 0 0 3px rgba(125, 211, 252, 0.45);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   5 · TYPE SCALE
+   Bigger than typical SaaS — body floor is 17px for dyslexia comfort.
+   Line-heights are generous (1.6–1.7 for body).
+   --------------------------------------------------------------------- */
+:root {
+  --vl-text-xs:   0.8125rem;  /* 13px — captions only, sparingly */
+  --vl-text-sm:   0.9375rem;  /* 15px — meta, labels */
+  --vl-text-base: 1.0625rem;  /* 17px — body floor */
+  --vl-text-md:   1.125rem;   /* 18px — comfortable body */
+  --vl-text-lg:   1.25rem;    /* 20px — lede */
+  --vl-text-xl:   1.5rem;     /* 24px — h4 */
+  --vl-text-2xl:  1.875rem;   /* 30px — h3 */
+  --vl-text-3xl:  2.375rem;   /* 38px — h2 */
+  --vl-text-4xl:  3rem;       /* 48px — h1 */
+  --vl-text-5xl:  3.75rem;    /* 60px — display */
+  --vl-text-6xl:  4.75rem;    /* 76px — hero */
+
+  --vl-leading-tight:  1.15;
+  --vl-leading-snug:   1.35;
+  --vl-leading-normal: 1.55;
+  --vl-leading-relaxed:1.7;
+
+  /* Lexend reads better with a hint of extra tracking on small sizes,
+     and tight tracking only on display sizes. */
+  --vl-tracking-tight:  -0.02em;
+  --vl-tracking-normal: 0;
+  --vl-tracking-wide:   0.02em;
+
+  --vl-weight-light:    300;
+  --vl-weight-regular:  400;
+  --vl-weight-medium:   500;
+  --vl-weight-semibold: 600;
+  --vl-weight-bold:     700;
+}
+
+/* ---------------------------------------------------------------------
+   6 · SEMANTIC TYPE — apply via classes or element selectors
+   --------------------------------------------------------------------- */
+:root {
+  --vl-h1: var(--vl-weight-semibold) var(--vl-text-4xl)/var(--vl-leading-tight) var(--vl-font-display);
+  --vl-h2: var(--vl-weight-semibold) var(--vl-text-3xl)/var(--vl-leading-tight) var(--vl-font-display);
+  --vl-h3: var(--vl-weight-medium)   var(--vl-text-2xl)/var(--vl-leading-snug)  var(--vl-font-display);
+  --vl-h4: var(--vl-weight-medium)   var(--vl-text-xl)/var(--vl-leading-snug)   var(--vl-font-sans);
+  --vl-lede: var(--vl-weight-regular) var(--vl-text-lg)/var(--vl-leading-relaxed) var(--vl-font-sans);
+  --vl-body: var(--vl-weight-regular) var(--vl-text-base)/var(--vl-leading-relaxed) var(--vl-font-sans);
+  --vl-code: var(--vl-weight-regular) 0.95em/var(--vl-leading-snug) var(--vl-font-mono);
+}
+
+.vl-h1     { font: var(--vl-h1);   color: var(--vl-fg); letter-spacing: var(--vl-tracking-tight); text-wrap: balance; }
+.vl-h2     { font: var(--vl-h2);   color: var(--vl-fg); letter-spacing: var(--vl-tracking-tight); text-wrap: balance; }
+.vl-h3     { font: var(--vl-h3);   color: var(--vl-fg); text-wrap: balance; }
+.vl-h4     { font: var(--vl-h4);   color: var(--vl-fg); text-wrap: balance; }
+.vl-lede   { font: var(--vl-lede); color: var(--vl-fg-muted); text-wrap: pretty; max-width: 62ch; }
+.vl-body   { font: var(--vl-body); color: var(--vl-fg-muted); text-wrap: pretty; max-width: 70ch; }
+.vl-mono,
+.vl-code   { font: var(--vl-code); color: var(--vl-fg); background: var(--vl-bg-sunken);
+             padding: 0.15em 0.4em; border-radius: 6px; border: 1px solid var(--vl-border); }
+
+/* ---------------------------------------------------------------------
+   7 · SPACING, RADII, MOTION
+   --------------------------------------------------------------------- */
+:root {
+  /* 4px base, multiples — predictable rhythm */
+  --vl-space-0:  0;
+  --vl-space-1:  4px;
+  --vl-space-2:  8px;
+  --vl-space-3:  12px;
+  --vl-space-4:  16px;
+  --vl-space-5:  20px;
+  --vl-space-6:  24px;
+  --vl-space-8:  32px;
+  --vl-space-10: 40px;
+  --vl-space-12: 48px;
+  --vl-space-16: 64px;
+  --vl-space-20: 80px;
+  --vl-space-24: 96px;
+  --vl-space-32: 128px;
+
+  /* Radii — geek-friendly: distinct levels, never fully pill except buttons */
+  --vl-radius-xs:    4px;
+  --vl-radius-sm:    8px;
+  --vl-radius-md:    12px;
+  --vl-radius-lg:    18px;
+  --vl-radius-xl:    24px;
+  --vl-radius-2xl:   32px;
+  --vl-radius-pill:  999px;
+
+  /* Hit targets — accessibility */
+  --vl-tap-min:      44px;
+
+  /* Motion — gentle, never bouncy. Curves favor ease-out for arrivals. */
+  --vl-ease-out:   cubic-bezier(0.22, 1, 0.36, 1);
+  --vl-ease-in:    cubic-bezier(0.55, 0, 0.85, 0.35);
+  --vl-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --vl-dur-fast:   140ms;
+  --vl-dur-base:   220ms;
+  --vl-dur-slow:   380ms;
+  --vl-dur-page:   560ms;
+}
+
+/* ---------------------------------------------------------------------
+   8 · GLOBAL BASE — opt-in via .vl-root or <html data-theme>
+   --------------------------------------------------------------------- */
+html { font-size: 16px; }
+
+body, .vl-root {
+  font-family: var(--vl-font-sans);
+  font-size: var(--vl-text-base);
+  line-height: var(--vl-leading-relaxed);
+  color: var(--vl-fg);
+  background: var(--vl-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Focus — visible & generous. NEVER remove without replacing. */
+:where(.vl-root *):focus-visible {
+  outline: none;
+  box-shadow: var(--vl-focus-ring);
+  border-radius: var(--vl-radius-sm);
+}
+
+/* Reduce motion — honor user preference always */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   10 · WORDMARK — text-based brand mark (no logo monogram)
+   "VivieLibre" rendered as gradient sky text. Used in header, footer,
+   anywhere the brand needs to appear. Single source of truth.
+   --------------------------------------------------------------------- */
+.vl-wordmark {
+  font-family: var(--vl-font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, var(--vl-sky-300) 0%, var(--vl-sky-500) 60%, var(--vl-sky-600) 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+          color: transparent;
+  /* Fallback for browsers without -webkit-text-fill-color */
+  text-decoration: none;
+  display: inline-block;
+  line-height: 1;
+  /* Slight saturation lift in dark mode to keep the gradient bright */
+}
+[data-theme="dark"] .vl-wordmark {
+  background: linear-gradient(90deg, var(--vl-sky-200) 0%, var(--vl-sky-400) 60%, var(--vl-sky-500) 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.vl-wordmark-lg { font-size: 2rem; }
+.vl-wordmark-sm { font-size: 1rem; }
+
+/* ---------------------------------------------------------------------
+   11 · GLASS UTILITY CLASSES — the signature surface treatment
+   Subtle, low-saturation. Always paired with a hairline border.
+   --------------------------------------------------------------------- */
+.vl-glass {
+  background: var(--vl-glass);
+  backdrop-filter: blur(var(--vl-glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--vl-glass-blur)) saturate(140%);
+  border: 1px solid var(--vl-glass-border);
+  box-shadow: var(--vl-shadow-sm);
+}
+.vl-glass-strong {
+  background: var(--vl-glass-strong);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--vl-glass-border);
+  box-shadow: var(--vl-shadow-md);
+}
+

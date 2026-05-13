@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="_card.css">
+</head>
+<body>
+<style>
+  .dot{width:18px;height:18px;border-radius:50%;background:var(--vl-primary);position:absolute;left:0;top:50%;margin-top:-9px}
+  .track{position:relative;height:30px;background:var(--vl-bg-sunken);border-radius:999px;overflow:hidden;flex:1}
+  @keyframes slide-ease-out { from{left:0} to{left:calc(100% - 18px)} }
+  @keyframes slide-ease-inout { from{left:0} to{left:calc(100% - 18px)} }
+  .t1 .dot { animation: slide-ease-out 1.4s cubic-bezier(0.22,1,0.36,1) infinite alternate; }
+  .t2 .dot { animation: slide-ease-inout 1.4s cubic-bezier(0.65,0,0.35,1) infinite alternate; }
+</style>
+<div class="col" style="gap:10px">
+  <div class="row" style="align-items:center;gap:12px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--vl-fg-muted);width:120px">ease-out · arrival</div>
+    <div class="track t1"><div class="dot"></div></div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--vl-fg-subtle)">220ms</div>
+  </div>
+  <div class="row" style="align-items:center;gap:12px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--vl-fg-muted);width:120px">ease-in-out · state</div>
+    <div class="track t2"><div class="dot" style="background:var(--vl-accent-green)"></div></div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--vl-fg-subtle)">380ms</div>
+  </div>
+  <div class="meta">Never spring. Never bounce. Reduced-motion always honored.</div>
+</div>
+</body></html>

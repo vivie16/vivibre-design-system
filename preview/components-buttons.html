@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="_card.css">
+</head>
+<body>
+<style>
+  .btn {
+    font-family:'Lexend',sans-serif; font-weight:500; font-size:15px;
+    padding:12px 22px; border-radius:12px; border:1px solid transparent;
+    cursor:pointer; transition: all 220ms cubic-bezier(0.22,1,0.36,1);
+    display:inline-flex; align-items:center; gap:8px; min-height:44px;
+  }
+  .btn-primary { background:var(--vl-primary); color:var(--vl-fg-on-primary); box-shadow:var(--vl-shadow-sm); }
+  .btn-primary:hover { background:var(--vl-primary-hover); box-shadow:var(--vl-shadow-md), var(--vl-shadow-glow); transform:translateY(-1px); }
+  .btn-secondary { background:var(--vl-bg-elevated); color:var(--vl-fg); border-color:var(--vl-border-strong); }
+  .btn-secondary:hover { border-color:var(--vl-primary); color:var(--vl-primary); }
+  .btn-ghost { background:transparent; color:var(--vl-fg-muted); }
+  .btn-ghost:hover { background:var(--vl-bg-sunken); color:var(--vl-fg); }
+  .btn-disabled { background:var(--vl-bg-sunken); color:var(--vl-fg-subtle); cursor:not-allowed; }
+</style>
+<div class="wrap" style="gap:10px">
+  <button class="btn btn-primary">Voir les projets →</button>
+  <button class="btn btn-secondary">Me contacter</button>
+  <button class="btn btn-ghost">En savoir plus</button>
+  <button class="btn btn-disabled" disabled>Désactivé</button>
+</div>
+<div class="meta" style="margin-top:10px">Hover ↑ -1px + glow · Press scale(0.98) · ≥44px tap</div>
+</body></html>

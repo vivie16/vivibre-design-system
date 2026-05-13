@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="_card.css">
+</head>
+<body>
+<style>
+  .badge { display:inline-flex; align-items:center; gap:5px; font-family:'Lexend',sans-serif; font-size:13px; font-weight:500; padding:4px 10px; border-radius:999px; line-height:1.4; }
+  .badge-primary { background:var(--vl-primary-soft); color:var(--vl-primary-active); }
+  .badge-success { background:#D1FAE5; color:#047857; }
+  .badge-warning { background:#FEF3C7; color:#B45309; }
+  .badge-danger  { background:#FEE2E2; color:#B91C1C; }
+  .badge-neutral { background:var(--vl-bg-sunken); color:var(--vl-fg-muted); border:1px solid var(--vl-border); }
+  .badge-outline { background:transparent; color:var(--vl-primary); border:1.5px solid var(--vl-primary); }
+  .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+</style>
+<div class="wrap">
+  <span class="badge badge-primary"><span class="dot"></span>En cours</span>
+  <span class="badge badge-success">Livré</span>
+  <span class="badge badge-warning">Bêta</span>
+  <span class="badge badge-danger">Bug</span>
+  <span class="badge badge-neutral">v2.4.0</span>
+  <span class="badge badge-outline">Open source</span>
+</div>
+<div class="meta" style="margin-top:10px">Semantic colour pairs · always with text, never colour-only</div>
+</body></html>

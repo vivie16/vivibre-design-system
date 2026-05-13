@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="_card.css">
+</head>
+<body>
+<style>
+  .nav { display:flex; gap:4px; padding:6px; background:var(--vl-bg-sunken); border-radius:12px; border:1px solid var(--vl-border); }
+  .tab { font-family:'Lexend',sans-serif; font-size:14px; font-weight:500; padding:8px 16px; border-radius:8px; color:var(--vl-fg-muted); cursor:pointer; transition: all 180ms; }
+  .tab.active { background:var(--vl-bg-elevated); color:var(--vl-fg); box-shadow:var(--vl-shadow-sm); }
+  .tab:not(.active):hover { color:var(--vl-fg); }
+  .topnav { display:flex; align-items:center; gap:24px; padding:10px 16px; background:rgba(255,255,255,0.65); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,0.6); border-radius:14px; }
+  .topnav a { font-family:'Lexend',sans-serif; font-size:14px; color:var(--vl-fg-muted); text-decoration:none; }
+  .topnav a.cur { color:var(--vl-fg); font-weight:500; }
+  .topnav .brand { font-family:'Lexend',sans-serif; font-weight:600; color:var(--vl-fg); }
+</style>
+<div class="col" style="gap:10px">
+  <div class="topnav">
+    <div class="brand">vivielibre</div>
+    <a href="#" class="cur">Studio</a>
+    <a href="#">Projets</a>
+    <a href="#">Carnet</a>
+    <a href="#" style="margin-left:auto">Contact →</a>
+  </div>
+  <div class="nav" style="align-self:flex-start">
+    <div class="tab active">Tous</div>
+    <div class="tab">Apps</div>
+    <div class="tab">Sites</div>
+    <div class="tab">Outils</div>
+  </div>
+</div>
+</body></html>
